@@ -197,3 +197,26 @@ make qemu_aarch64_virt_defconfig
 make menuconfig   # riconfigura come prima
 make -j$(nproc)
 ```
+
+```
+# Patcha tutti i file gnulib problematici in un colpo
+BUILD_DIR="/mnt/miniature-ssd/woa-a51/buildroot-2025.02/output/build/host-m4-1.4.19/lib"
+
+for f in "$BUILD_DIR"/gl_oset.h "$BUILD_DIR"/gl_list.h "$BUILD_DIR"/hash.h; do
+  sed -i 's/^# *define _GL_ATTRIBUTE_NODISCARD.*$/#define _GL_ATTRIBUTE_NODISCARD __attribute__((warn_unused_result))/' "$f"
+  sed -i 's/^# *define _GL_ATTRIBUTE_DEPRECATED.*$/#define _GL_ATTRIBUTE_DEPRECATED/' "$f"
+done
+
+# Riprendi la build
+make -j$(nproc)
+```
+
+```
+BUILD_DIR="/mnt/miniature-ssd/woa-a51/buildroot-2025.02/output/build/host-m4-1.4.19/lib"
+find "$BUILD_DIR" -name "*.h" -exec sed -i \
+  's/^# *define _GL_ATTRIBUTE_NODISCARD.*$/#define _GL_ATTRIBUTE_NODISCARD __attribute__((warn_unused_result))/' {} \;
+find "$BUILD_DIR" -name "*.h" -exec sed -i \
+  's/^# *define _GL_ATTRIBUTE_DEPRECATED.*$/#define _GL_ATTRIBUTE_DEPRECATED/' {} \;
+
+make -j$(nproc)
+```
