@@ -220,3 +220,17 @@ find "$BUILD_DIR" -name "*.h" -exec sed -i \
 
 make -j$(nproc)
 ```
+
+```
+sudo ln -s /usr/bin/aarch64-linux-gnu-gcc /usr/bin/aarch64-linux-gcc
+sudo ln -s /usr/bin/aarch64-linux-gnu-g++ /usr/bin/aarch64-linux-g++
+sudo ln -s /usr/bin/aarch64-linux-gnu-as /usr/bin/aarch64-linux-as
+sudo ln -s /usr/bin/aarch64-linux-gnu-ld /usr/bin/aarch64-linux-ld
+sudo ln -s /usr/bin/aarch64-linux-gnu-ar /usr/bin/aarch64-linux-ar
+sudo ln -s /usr/bin/aarch64-linux-gnu-nm /usr/bin/aarch64-linux-nm
+sudo ln -s /usr/bin/aarch64-linux-gnu-objcopy /usr/bin/aarch64-linux-objcopy
+sudo ln -s /usr/bin/aarch64-linux-gnu-objdump /usr/bin/aarch64-linux-objdump
+sudo ln -s /usr/bin/aarch64-linux-gnu-ranlib /usr/bin/aarch64-linux-ranlib
+sudo ln -s /usr/bin/aarch64-linux-gnu-strip /usr/bin/aarch64-linux-strip
+make -j$(nproc)
+```
