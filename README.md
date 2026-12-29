@@ -274,3 +274,20 @@ rm -rf "$GMP_DIR"
 rm -f /mnt/miniature-ssd/woa-a51/buildroot-2025.02/dl/gmp/gmp-6.3.0.tar.xz
 make -j$(nproc)
 ```
+```
+# Cerca se c'è un gcc 14 disponibile
+dnf search gcc | grep -E 'gcc-1[0-9]'
+
+# Su Fedora 45 potrebbe esserci come gcc-toolset-14 o gcc-14
+sudo dnf install gcc-14 gcc-c++-14
+
+# Poi usa quello per Buildroot
+export CC=gcc-14
+export CXX=g++-14
+export HOSTCC=gcc-14
+export HOSTCXX=g++-14
+
+# Pulisci e riparti
+make clean
+make -j$(nproc)
+```
