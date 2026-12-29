@@ -234,3 +234,22 @@ sudo ln -s /usr/bin/aarch64-linux-gnu-ranlib /usr/bin/aarch64-linux-ranlib
 sudo ln -s /usr/bin/aarch64-linux-gnu-strip /usr/bin/aarch64-linux-strip
 make -j$(nproc)
 ```
+nn va ->
+make menuconfig
+```
+Toolchain  --->
+    Toolchain type (Buildroot toolchain)  ← invece di "External toolchain"
+    
+    C library (glibc)  ← o musl se preferisci più leggero
+    
+    GCC compiler version (gcc 14.x)  ← o la più recente disponibile
+    
+    [*] Enable C++ support  ← importante per QEMU
+```
+```
+# Pulisci la configurazione fallita della toolchain esterna
+rm -rf output/build/toolchain-external-custom
+
+# Riprendi la build
+make -j$(nproc)
+```
